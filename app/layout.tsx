@@ -48,10 +48,10 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/images/01-hero-drone-colony-park.jpg",
+        url: "/images/10-highway-avenue-golden.jpg",
         width: 1200,
-        height: 900,
-        alt: "Aerial drone view of Arihant Nagar residential colony and central park in Sarona, Raipur",
+        height: 675,
+        alt: "Aerial view of Arihant Nagar tree-lined avenue and built residences on NH-53, Sarona, Raipur",
       },
     ],
   },
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     title: `${PROJECT.name} — ${PROJECT.tagline}`,
     description:
       "278 residential plots of 1,500 sq ft (30×50 ft) on Ring Road No. 1 (NH-53), Sarona, Raipur. Homes already built.",
-    images: ["/images/01-hero-drone-colony-park.jpg"],
+    images: ["/images/10-highway-avenue-golden.jpg"],
   },
 };
 

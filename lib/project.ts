@@ -290,10 +290,10 @@ export const PROJECT = {
   },
   gallery: [
     {
-      src: "/images/01-hero-drone-colony-park.jpg",
-      alt: "Aerial drone view of Arihant Nagar built homes and central park amphitheatre",
-      caption: "Built residences overlooking the Central Park & amphitheatre",
-      isDrone: true,
+      src: "/images/10-highway-avenue-golden.jpg",
+      alt: "Aerial view of Arihant Nagar wide tree-lined avenue connecting directly to NH-53",
+      caption: "Wide tree-lined main avenue opening onto Ring Road No. 1 (NH-53)",
+      isDrone: false,
       span: "wide",
     },
     {
@@ -304,11 +304,32 @@ export const PROJECT = {
       span: "normal",
     },
     {
-      src: "/images/05-colony-aerial-top.jpg",
-      alt: "Top-down drone view of colony house rows and park pathways",
-      caption: "Tree-lined internal roads & green central park",
-      isDrone: true,
+      src: "/images/11-central-park-plots-golden.jpg",
+      alt: "Aerial view of Central Park, children's play area, garden trellis and demarcated plots",
+      caption: "Central Park, children's play area & demarcated residential plots",
+      isDrone: false,
       span: "tall",
+    },
+    {
+      src: "/images/12-temple-family-golden.jpg",
+      alt: "Family visiting the serene temple pavilion inside Arihant Nagar",
+      caption: "Temple pavilion for morning prayers & peaceful family evenings",
+      isDrone: false,
+      span: "normal",
+    },
+    {
+      src: "/images/13-senior-garden-golden.jpg",
+      alt: "Senior citizen couple walking along landscaped garden pathways at Arihant Nagar",
+      caption: "Senior Citizen Zone & landscaped walking gardens",
+      isDrone: false,
+      span: "normal",
+    },
+    {
+      src: "/images/01-hero-drone-colony-park.jpg",
+      alt: "Aerial drone view of Arihant Nagar built homes and central park amphitheatre",
+      caption: "Built residences overlooking the Central Park & amphitheatre",
+      isDrone: true,
+      span: "normal",
     },
     {
       src: "/images/04-central-park-aerial.jpg",
@@ -318,17 +339,10 @@ export const PROJECT = {
       span: "normal",
     },
     {
-      src: "/images/06-temple.jpg",
-      alt: "Temple pavilion with tiled courtyard and seating",
-      caption: "Temple pavilion and serene courtyard",
-      isDrone: false,
-      span: "normal",
-    },
-    {
-      src: "/images/07-landscape-garden.jpg",
-      alt: "Landscape garden and senior citizen walking zone",
-      caption: "Senior Citizen Zone & landscaped lawn",
-      isDrone: false,
+      src: "/images/05-colony-aerial-top.jpg",
+      alt: "Top-down drone view of colony house rows and park pathways",
+      caption: "Tree-lined internal roads & green central park",
+      isDrone: true,
       span: "normal",
     },
     {

@@ -19,8 +19,8 @@ export function FinalCTA() {
       {/* Background Actual Drone Photo */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/09-open-plots-site.jpg"
-          alt="Drone view of ready open residential plots at Arihant Nagar"
+          src="/images/11-central-park-plots-golden.jpg"
+          alt="Golden-hour aerial view of ready residential plots beside Central Park and children's play area at Arihant Nagar"
           fill
           sizes="100vw"
           className="object-cover object-center"
@@ -36,7 +36,7 @@ export function FinalCTA() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
         <div className="mb-6">
-          <DroneTag />
+          <DroneTag label="Aerial colony visual" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">

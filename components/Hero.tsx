@@ -24,8 +24,8 @@ export function Hero() {
       <div className="absolute inset-0 z-0">
         <div className="relative w-full h-full animate-ken-burns">
           <Image
-            src="/images/01-hero-drone-colony-park.jpg"
-            alt="Aerial drone view of Arihant Nagar residential plotted colony with built homes and central park"
+            src="/images/10-highway-avenue-golden.jpg"
+            alt="Golden-hour aerial view of Arihant Nagar tree-lined main avenue leading to Ring Road No. 1 NH-53 with built residences and green plots"
             fill
             priority
             sizes="100vw"
@@ -116,7 +116,7 @@ export function Hero() {
           </div>
 
           <div className="pt-1">
-            <DroneTag />
+            <DroneTag label="Aerial colony visual" />
           </div>
         </motion.div>
 
