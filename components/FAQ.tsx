@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, MessageCircle } from "lucide-react";
+import { Minus, Plus, MessageCircle } from "lucide-react";
 import { buildWhatsAppUrl, PROJECT } from "@/lib/project";
 import { trackContactClick } from "@/lib/tracking";
 import { SectionHeading } from "./SectionHeading";
@@ -11,41 +11,41 @@ export function FAQ() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-16 sm:py-24 bg-[#FAF7F2]">
+    <section
+      id="faq"
+      className="scroll-mt-24 sm:scroll-mt-28 bg-[#F5F1EA] text-[#0E0E0E] py-16 sm:py-24 lg:py-28 border-t border-[#0E0E0E]/10"
+    >
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        <div className="mb-10 text-center flex flex-col items-center">
+        <div className="mb-12 text-center">
           <SectionHeading
-            eyebrow="QUESTIONS & ANSWERS"
-            eyebrowColor={PROJECT.colors.indigo}
-            lightLine="Everything you want to know"
-            boldLine="Before You Visit"
-            boldColor={PROJECT.colors.indigo}
+            eyebrow="FREQUENTLY ASKED QUESTIONS"
+            title="Clarity Before You Visit"
             align="center"
+            dark={false}
           />
         </div>
 
-        <div className="space-y-3">
+        <div className="divide-y divide-[#0E0E0E]/12 border-y border-[#0E0E0E]/12">
           {PROJECT.faqs.map((faq, idx) => {
             const isOpen = openIdx === idx;
             return (
-              <div
-                key={faq.q}
-                className="bg-white rounded-2xl border border-black/8 shadow-sm overflow-hidden"
-              >
+              <div key={faq.q}>
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
-                  className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left cursor-pointer"
+                  className="w-full min-h-[56px] flex items-center justify-between gap-4 py-5 text-left cursor-pointer group"
                 >
-                  <span className="text-base sm:text-lg font-bold text-[#1E1E24]">
+                  <span className="font-serif-luxury text-xl sm:text-2xl font-medium text-[#0E0E0E] group-hover:text-[#6B2D5C] transition-colors">
                     {faq.q}
                   </span>
-                  <ChevronDown
-                    className={`w-5 h-5 text-[#6B2A5E] shrink-0 transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
-                  />
+                  <span className="w-8 h-8 rounded-full border border-[#8C6D32]/35 flex items-center justify-center text-[#8C6D32] shrink-0">
+                    {isOpen ? (
+                      <Minus className="w-4 h-4" />
+                    ) : (
+                      <Plus className="w-4 h-4" />
+                    )}
+                  </span>
                 </button>
                 <AnimatePresence initial={false}>
                   {isOpen && (
@@ -56,7 +56,7 @@ export function FAQ() {
                       transition={{ duration: 0.25, ease: "easeOut" }}
                       className="overflow-hidden"
                     >
-                      <p className="px-5 sm:px-6 pb-5 text-sm sm:text-base text-[#1E1E24]/75 leading-relaxed border-t border-black/5 pt-3">
+                      <p className="pb-6 text-sm sm:text-base text-[#0E0E0E]/75 leading-relaxed max-w-3xl">
                         {faq.a}
                       </p>
                     </motion.div>
@@ -69,14 +69,16 @@ export function FAQ() {
 
         <div className="mt-10 text-center">
           <a
-            href={buildWhatsAppUrl("Hi, I have a question about plots at Arihant Nagar, Sarona.")}
+            href={buildWhatsAppUrl(
+              "Hi, I have a question about plots at Arihant Nagar, Sarona."
+            )}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackContactClick("whatsapp", "faq-cta")}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#1FB858] text-white font-semibold text-sm sm:text-base shadow-md transition-colors"
+            className="min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-[#8C6D32] text-[#0E0E0E] hover:bg-[#C8A96A]/20 font-semibold text-sm transition-colors"
           >
-            <MessageCircle className="w-4 h-4" />
-            Still have questions? Ask on WhatsApp
+            <MessageCircle className="w-4 h-4 text-[#8C6D32]" />
+            Ask Directly on WhatsApp
           </a>
         </div>
       </div>

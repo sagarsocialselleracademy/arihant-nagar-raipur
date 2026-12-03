@@ -1,19 +1,18 @@
 import { PROJECT } from "@/lib/project";
-import { IntroCurtain } from "@/components/IntroCurtain";
-import { TopStrip } from "@/components/TopStrip";
+import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { ProofStrip } from "@/components/ProofStrip";
-import { Pillars } from "@/components/Pillars";
-import { LayoutPlan } from "@/components/LayoutPlan";
+import { StatsStrip } from "@/components/StatsStrip";
+import { Overview } from "@/components/Overview";
+import { Location } from "@/components/Location";
+import { MasterPlan } from "@/components/MasterPlan";
 import { Amenities } from "@/components/Amenities";
 import { Gallery } from "@/components/Gallery";
-import { Location } from "@/components/Location";
-import { WhyBuy } from "@/components/WhyBuy";
+import { WhyInvest } from "@/components/WhyInvest";
+import { Testimonials } from "@/components/Testimonials";
 import { FAQ } from "@/components/FAQ";
 import { FinalCTA } from "@/components/FinalCTA";
 import { Footer } from "@/components/Footer";
 import { StickyCTA } from "@/components/StickyCTA";
-import { ExitPopup } from "@/components/ExitPopup";
 
 function JsonLdSchemas() {
   const realEstateSchema = {
@@ -21,7 +20,7 @@ function JsonLdSchemas() {
     "@type": ["RealEstateListing", "LocalBusiness"],
     name: PROJECT.name,
     description:
-      "Residential plotted colony by Arihant Associates on Ring Road No. 1 (NH-53), Sarona, Raipur. 20 acres, 278 plots of 1,500 sq ft (30 x 50 ft) with built homes, Central Park, Temple, Club Arihant and Sport Arena.",
+      "Gated residential plotted colony by Arihant Associates on Ring Road No. 1 (NH-53), Sarona, Raipur. 20 acres, 278 plots of 1,500 sq ft (30 x 50 ft) with built homes, Central Park, Temple, Club Arihant and Sport Arena.",
     telephone: "+91-91834-77533",
     image: "/images/01-hero-drone-colony-park.jpg",
     address: {
@@ -68,23 +67,22 @@ export default function HomePage() {
   return (
     <>
       <JsonLdSchemas />
-      <IntroCurtain />
-      <TopStrip />
+      <Navbar />
       <main>
         <Hero />
-        <ProofStrip />
-        <Pillars />
-        <LayoutPlan />
+        <StatsStrip />
+        <Overview />
+        <Location />
+        <MasterPlan />
         <Amenities />
         <Gallery />
-        <Location />
-        <WhyBuy />
+        <WhyInvest />
+        <Testimonials />
         <FAQ />
         <FinalCTA />
       </main>
       <Footer />
       <StickyCTA />
-      <ExitPopup />
     </>
   );
 }

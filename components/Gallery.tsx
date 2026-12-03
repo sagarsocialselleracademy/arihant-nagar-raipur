@@ -3,18 +3,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Expand, X, PhoneCall } from "lucide-react";
+import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { PROJECT } from "@/lib/project";
-import { trackContactClick } from "@/lib/tracking";
 import { DroneTag } from "./DroneTag";
 import { SectionHeading } from "./SectionHeading";
-import { BrandStripe } from "./BrandStripe";
 
 export function Gallery() {
   const reduced = useReducedMotion();
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
-
   const photos = PROJECT.gallery;
 
   const goNext = useCallback(() => {
@@ -39,23 +36,24 @@ export function Gallery() {
   }, [activeIdx, goNext, goPrev]);
 
   return (
-    <section id="gallery" className="py-16 sm:py-24 bg-white">
+    <section
+      id="gallery"
+      className="scroll-mt-24 sm:scroll-mt-28 bg-[#F5F1EA] text-[#0E0E0E] py-16 sm:py-24 lg:py-28 border-t border-[#0E0E0E]/10"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <SectionHeading
-            eyebrow="SITE GALLERY"
-            eyebrowColor={PROJECT.colors.blue}
-            lightLine="See the colony"
-            boldLine="With Your Own Eyes"
-            boldColor={PROJECT.colors.blue}
+            eyebrow="GALLERY"
+            title="Real Site Photographs"
+            subtitle="Every photograph below is captured directly at Arihant Nagar — existing homes, Central Park, temple, and open plots."
+            dark={false}
           />
-          <p className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#1E1E24]/75 bg-[#FAF7F2] px-4 py-2 rounded-full border border-black/8 self-start sm:self-auto">
-            Actual drone images of the site
-          </p>
+          <span className="text-xs font-medium uppercase tracking-[0.2em] text-[#8C6D32] shrink-0">
+            Actual Site Imagery
+          </span>
         </div>
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-[220px] sm:auto-rows-[240px] gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-[220px] sm:auto-rows-[250px] gap-4">
           {photos.map((photo, idx) => {
             const spanCls =
               photo.span === "wide"
@@ -67,13 +65,12 @@ export function Gallery() {
               <motion.button
                 key={photo.src}
                 type="button"
-                data-cursor="image"
                 onClick={() => setActiveIdx(idx)}
-                initial={reduced ? false : { opacity: 0, y: 18 }}
+                initial={reduced ? false : { opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: idx * 0.05 }}
-                className={`group relative rounded-2xl overflow-hidden bg-[#1E1E24] text-left shadow-md hover:shadow-xl transition-shadow cursor-pointer ${spanCls}`}
+                transition={{ duration: 0.55, delay: idx * 0.04, ease: "easeOut" }}
+                className={`group relative rounded-2xl overflow-hidden bg-[#0E0E0E] border border-[#0E0E0E]/10 text-left shadow-md hover:shadow-xl transition-shadow cursor-pointer ${spanCls}`}
               >
                 <Image
                   src={photo.src}
@@ -83,7 +80,7 @@ export function Gallery() {
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-85 group-hover:opacity-95 transition-opacity"
+                  className="absolute inset-0 bg-gradient-to-t from-[#0E0E0E]/85 via-[#0E0E0E]/15 to-transparent"
                   aria-hidden="true"
                 />
                 {photo.isDrone && (
@@ -91,35 +88,19 @@ export function Gallery() {
                     <DroneTag />
                   </div>
                 )}
-                <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center opacity-80 group-hover:opacity-100 transition-opacity">
+                <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#0E0E0E]/60 border border-[#F5F1EA]/15 text-[#F5F1EA] flex items-center justify-center opacity-85 group-hover:border-[#C8A96A] transition-colors">
                   <Expand className="w-3.5 h-3.5" />
                 </div>
-                <p className="absolute bottom-3 left-3.5 right-3.5 text-white text-xs sm:text-sm font-medium leading-snug">
+                <p className="absolute bottom-3.5 left-4 right-4 text-[#F5F1EA] text-xs sm:text-sm font-medium leading-snug">
                   {photo.caption}
                 </p>
               </motion.button>
             );
           })}
         </div>
-
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 bg-[#FAF7F2] rounded-2xl p-5 sm:p-6 border border-black/8">
-          <p className="text-sm sm:text-base font-medium text-[#1E1E24]">
-            Photos look good — walking the site in person feels even better. Site visits open daily.
-          </p>
-          <a
-            href={PROJECT.telHref}
-            onClick={() => trackContactClick("call", "gallery-cta")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#6B2A5E] hover:bg-[#57204C] text-white font-semibold text-sm transition-colors shrink-0"
-          >
-            <PhoneCall className="w-4 h-4 text-amber-300" />
-            Call {PROJECT.phoneDisplay}
-          </a>
-        </div>
       </div>
 
-      <BrandStripe className="mt-16 sm:mt-20" />
-
-      {/* Fullscreen Swipeable Lightbox */}
+      {/* Lightbox */}
       <AnimatePresence>
         {activeIdx !== null && (
           <motion.div
@@ -136,21 +117,23 @@ export function Gallery() {
               else if (diff < -45) goNext();
               touchStartX.current = null;
             }}
-            className="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6"
+            className="fixed inset-0 z-50 bg-[#0E0E0E]/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6"
             role="dialog"
             aria-modal="true"
-            aria-label="Site photo gallery viewer"
+            aria-label="Site photo gallery lightbox"
           >
-            <div className="flex items-center justify-between text-white">
-              <span className="text-xs sm:text-sm font-medium text-white/75">
+            <div className="flex items-center justify-between text-[#F5F1EA]">
+              <span className="text-xs font-medium tracking-wider uppercase text-[#C8A96A]">
                 {activeIdx + 1} / {photos.length} ·{" "}
-                {photos[activeIdx].isDrone ? "Actual drone image" : "Actual site photograph"}
+                {photos[activeIdx].isDrone
+                  ? "Actual drone image"
+                  : "Actual site photograph"}
               </span>
               <button
                 type="button"
                 onClick={() => setActiveIdx(null)}
                 aria-label="Close gallery"
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer"
+                className="min-w-[44px] min-h-[44px] rounded-xl bg-[#161616] border border-[#F5F1EA]/15 flex items-center justify-center hover:border-[#C8A96A] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -161,7 +144,7 @@ export function Gallery() {
                 type="button"
                 onClick={goPrev}
                 aria-label="Previous photo"
-                className="hidden sm:flex absolute left-2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white items-center justify-center cursor-pointer"
+                className="hidden sm:flex absolute left-2 z-10 min-w-[44px] min-h-[44px] rounded-xl bg-[#161616]/90 border border-[#F5F1EA]/20 hover:border-[#C8A96A] text-[#F5F1EA] items-center justify-center cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -180,28 +163,28 @@ export function Gallery() {
                 type="button"
                 onClick={goNext}
                 aria-label="Next photo"
-                className="hidden sm:flex absolute right-2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white items-center justify-center cursor-pointer"
+                className="hidden sm:flex absolute right-2 z-10 min-w-[44px] min-h-[44px] rounded-xl bg-[#161616]/90 border border-[#F5F1EA]/20 hover:border-[#C8A96A] text-[#F5F1EA] items-center justify-center cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
             </div>
 
             <div className="text-center space-y-2">
-              <p className="text-white text-sm sm:text-base font-medium">
+              <p className="text-[#F5F1EA] text-sm font-medium">
                 {photos[activeIdx].caption}
               </p>
-              <div className="flex sm:hidden items-center justify-center gap-4 pt-1">
+              <div className="flex sm:hidden items-center justify-center gap-3 pt-1">
                 <button
                   type="button"
                   onClick={goPrev}
-                  className="px-4 py-1.5 rounded-full bg-white/15 text-white text-xs font-semibold"
+                  className="min-h-[44px] px-5 rounded-xl bg-[#161616] border border-[#F5F1EA]/15 text-[#F5F1EA] text-xs font-medium"
                 >
                   Prev
                 </button>
                 <button
                   type="button"
                   onClick={goNext}
-                  className="px-4 py-1.5 rounded-full bg-white/15 text-white text-xs font-semibold"
+                  className="min-h-[44px] px-5 rounded-xl bg-[#161616] border border-[#F5F1EA]/15 text-[#F5F1EA] text-xs font-medium"
                 >
                   Next
                 </button>
