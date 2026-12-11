@@ -27,8 +27,11 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ||
       (process.env.VERCEL_URL
         ? `https://${process.env.VERCEL_URL}`
-        : "http://localhost:3000")
+        : "https://arihantnagar.com")
   ),
+  alternates: {
+    canonical: "/",
+  },
   title: `${PROJECT.name} by ${PROJECT.developer} | Luxury Residential Plots in Sarona, Raipur (NH-53)`,
   description:
     "Arihant Nagar — A Heaven on Highway. 20-acre gated residential plotted colony with 278 plots of 1,500 sq ft (30×50 ft) on Ring Road No. 1 (NH-53), Sarona, Raipur. Homes already built.",

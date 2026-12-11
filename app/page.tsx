@@ -19,6 +19,7 @@ function JsonLdSchemas() {
     "@context": "https://schema.org",
     "@type": ["RealEstateListing", "LocalBusiness"],
     name: PROJECT.name,
+    url: "https://arihantnagar.com",
     description:
       "Gated residential plotted colony by Arihant Associates on Ring Road No. 1 (NH-53), Sarona, Raipur. 20 acres, 278 plots of 1,500 sq ft (30 x 50 ft) with built homes, Central Park, Temple, Club Arihant and Sport Arena.",
     telephone: "+91-91834-77533",
