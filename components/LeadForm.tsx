@@ -58,28 +58,42 @@ export function LeadForm({
     setSubmitting(true);
 
     const utm = getUtmParams();
-    try {
-      const res = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: trimmedName,
-          phone,
-          interest,
-          visit,
-          source,
-          utm,
-          pageUrl: typeof window !== "undefined" ? window.location.href : "",
-        }),
-      });
-      const json = await res.json();
-      if (!res.ok || !json.ok) {
-        setError(json.error || "Could not submit. Please try again.");
-        setSubmitting(false);
-        return;
+    const webhookUrl = process.env.NEXT_PUBLIC_LEAD_WEBHOOK_URL?.trim();
+
+    if (webhookUrl) {
+      const record = {
+        project: "Arihant Nagar, Sarona, Raipur",
+        name: trimmedName,
+        phone: `+91${phone}`,
+        interest,
+        visit,
+        source,
+        utm,
+        pageUrl: typeof window !== "undefined" ? window.location.href : "",
+        submittedAt: new Date().toISOString(),
+      };
+
+      try {
+        await fetch(webhookUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record),
+          keepalive: true,
+        });
+      } catch {
+        // Fallback for webhook endpoints without CORS headers (e.g., Google Apps Script)
+        try {
+          await fetch(webhookUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify(record),
+            keepalive: true,
+          });
+        } catch {
+          // Still proceed to WhatsApp handoff
+        }
       }
-    } catch {
-      // Allow WhatsApp handoff even if network webhook times out
     }
 
     trackLeadConversion({
